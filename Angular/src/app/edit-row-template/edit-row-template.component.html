@@ -1,19 +1,22 @@
 <ng-container>
   <tr class="main-row">
-    <td *ngFor="let editor of editors">
-      <div *ngIf="editor != 'BirthDate' && editor != 'HireDate'; else datebox">
-        <dx-text-box
-          [value]="employee.data[editor]"
-          (onValueChanged)="valueChanged($event, editor, employee.data.ID)"
-        ></dx-text-box>
-      </div>
-      <ng-template #datebox>
-        <dx-date-box
-          [value]="employee.data[editor]"
-          (onValueChanged)="valueChanged($event, editor, employee.data.ID)"
-        ></dx-date-box>
-      </ng-template>
-    </td>
+    @for (editor of editors; track editor) {
+      <td>
+        @if (editor != "BirthDate" && editor != "HireDate") {
+          <div>
+            <dx-text-box
+              [value]="employee.data[editor]"
+              (onValueChanged)="valueChanged($event, editor, employee.data.ID)"
+            ></dx-text-box>
+          </div>
+        } @else {
+          <dx-date-box
+            [value]="employee.data[editor]"
+            (onValueChanged)="valueChanged($event, editor, employee.data.ID)"
+          ></dx-date-box>
+        }
+      </td>
+    }
     <td rowSpan="2">
       <dx-button text="Save" (onClick)="saveButtonClick()"></dx-button>
       <dx-button text="Cancel" (onClick)="cancelButtonClick()"> </dx-button>

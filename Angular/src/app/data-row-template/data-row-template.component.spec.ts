@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DataRowTemplateComponent } from './data-row-template.component';
+import { AppModule } from '../app.module';
 
 describe('DataRowTemplateComponent', () => {
   let component: DataRowTemplateComponent;
@@ -8,12 +9,13 @@ describe('DataRowTemplateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [DataRowTemplateComponent],
+      imports: [AppModule],
     })
       .compileComponents();
 
     fixture = TestBed.createComponent(DataRowTemplateComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('employee', { data: { ID: 1, FirstName: 'John' } });
     fixture.detectChanges();
   });
 

@@ -39,7 +39,7 @@
     </dxo-data-grid-toolbar>
 
     <ng-container *dxTemplate="let employee of 'dataRowTemplateName'">
-      <ng-container *ngIf="employee.isEditing">
+      @if (employee.isEditing) {
         <edit-row-template
           style="display: contents"
           [employee]="employee"
@@ -47,15 +47,15 @@
           (onCancelButtonClick)="onCancelButtonClick()"
           (onValueChanged)="onValueChanged($event)"
         ></edit-row-template>
-      </ng-container>
-      <ng-container *ngIf="!employee.isEditing">
+      }
+      @if (!employee.isEditing) {
         <data-row-template
           style="display: contents"
           [employee]="employee"
           (onEditButtonClick)="onEditButtonClick(employee.data.ID)"
           (onDeleteButtonClick)="onDeleteButtonClick(employee.data.ID)"
         ></data-row-template>
-      </ng-container>
+      }
     </ng-container>
   </dx-data-grid>
 </div>
